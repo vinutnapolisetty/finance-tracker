@@ -6,3 +6,12 @@ uvicorn[standard]==0.54.0
 # Validation and application configuration
 pydantic==2.14.3
 pydantic-settings==2.16.2
+
+#authentication
+google-auth==2.43.0
+PyJWT==2.10.1
+cryptography==45.0.7
+
+#database
+SQLAlchemy==2.0.45
+psycopg[binary]==3.2.10
