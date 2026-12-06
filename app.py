@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from routes.health_route import router as health_router
+from routes.auth_route import router as auth_router
 
 
 # API documentation tags
@@ -44,6 +45,7 @@ app = FastAPI(
 
 # Register API routers
 app.include_router(health_router)
+app.include_router(auth_router)
 
 
 # Root endpoint

@@ -1,4 +1,3 @@
-
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -16,12 +15,17 @@ from config import Config
 # --------------------------------------------------
 
 def verify_google_token(token: str) -> dict[str, Any]:
+    print("token: ",token)
     try:
+        print("Configured Client ID:", Config.GOOGLE_CLIENT_ID)
+        print("Token received:", bool(token))
+        print("Token length:", len(token))
         payload = id_token.verify_oauth2_token(
             token,
             requests.Request(),
-            config.GOOGLE_CLIENT_ID
+            Config.GOOGLE_CLIENT_ID
         )
+        print("payload",payload)
 
         # Verify the token issuer
         if payload.get("iss") not in (
@@ -67,7 +71,7 @@ def create_access_token(user_id: str) -> str:
 
     token = jwt.encode(
         payload,
-        Config.JWT_SECRET_KEY,
+        Config.JWT_SECRET,
         algorithm=Config.JWT_ALGORITHM
     )
 

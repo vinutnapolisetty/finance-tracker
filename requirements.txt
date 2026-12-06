@@ -15,4 +15,4 @@ cryptography==45.0.7
 
 #database
 SQLAlchemy==2.0.45
-psycopg[binary]==3.2.10
+psycopg2-binary==2.9.10

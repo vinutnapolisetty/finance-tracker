@@ -1,4 +1,3 @@
-
 import uuid
 
 from sqlalchemy import (
@@ -9,7 +8,7 @@ from sqlalchemy import (
     func
 )
 from sqlalchemy.dialects.postgresql import UUID
-
+from sqlalchemy.orm import Mapped, mapped_column
 from db.database import Base
 
 
@@ -49,7 +48,7 @@ class User(Base):
     )
 
     # Account status
-    is_active = Column(
+    is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True,
         nullable=False
